@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-thumbnail class="icono-marca">
-        <img src="assets/marca/icono.png" alt="AquaPedia" />
+        <img src="assets/marca/icono.png" alt="AquaPedia"/>
       </ion-thumbnail>
     </ion-buttons>
     <ion-title>Especies</ion-title>
@@ -51,7 +51,7 @@
 
     <!-- Especie destacada -->
     <ion-card class="destacada" [button]="true" [routerLink]="['/app/especies', destacada.id]">
-      <img [src]="destacada.foto" [alt]="destacada.nombreComun" />
+      <img [src]="destacada.foto" [alt]="destacada.nombreComun"/>
       <ion-card-content class="destacada-texto">
         <ion-badge class="etiqueta-clara">Especie de la semana</ion-badge>
         <ion-card-title>{{ destacada.nombreComun }}</ion-card-title>
@@ -64,7 +64,7 @@
 
   <div class="rejilla">
     @for (especie of especiesVisibles; track especie.id; let i = $index) {
-      <app-tarjeta-especie class="entrada" [style.--orden]="i" [especie]="especie" />
+      <app-tarjeta-especie class="entrada" [style.--orden]="i" [especie]="especie"/>
     } @empty {
       <app-estado-vacio class="todo-el-ancho" icono="search-outline" titulo="Sin resultados"
                         texto="Prueba con otro nombre o usa la búsqueda avanzada.">
@@ -72,4 +72,328 @@
       </app-estado-vacio>
     }
   </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button id="open-modal" aria-label="Nueva especie">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+
+  <ion-modal #modal trigger="open-modal">
+    <ng-template>
+
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="modal.dismiss()">Cancelar</ion-button>
+          </ion-buttons>
+          <ion-title>Nueva especie</ion-title>
+          <ion-buttons slot="end">
+            <!-- Más adelante aquí irá la lógica de guardar -->
+            <ion-button strong="true">Guardar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding formulario">
+
+        <!-- ========== 1. TIPO DE ORGANISMO · idTipoOrganismo ========== -->
+        <ion-segment value="1" class="tipo">
+          <ion-segment-button value="1">
+            <ion-icon name="fish-outline"></ion-icon>
+            <ion-label>Pez</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="2">
+            <ion-icon name="leaf-outline"></ion-icon>
+            <ion-label>Planta</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="3">
+            <ion-icon name="bug-outline"></ion-icon>
+            <ion-label>Invertebrado</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+
+        <!-- ========== 2. IDENTIFICACIÓN ========== -->
+        <ion-text class="titulo-grupo">Identificación</ion-text>
+
+        <!-- nombreComun -->
+        <ion-input class="campo" mode="md" fill="outline" label="Nombre común" labelPlacement="floating"
+                   placeholder="Ej.: Gourami enano" [counter]="true" maxlength="150"></ion-input>
+
+        <!-- nombreCientifico -->
+        <ion-input class="campo" mode="md" fill="outline" label="Nombre científico" labelPlacement="floating"
+                   placeholder="Ej.: Trichogaster lalius" helperText="Género en mayúscula y especie en minúscula"></ion-input>
+
+        <!-- slug -->
+        <ion-input class="campo" mode="md" fill="outline" label="Slug (URL)" labelPlacement="floating"
+                   placeholder="gourami-enano" helperText="Minúsculas, sin tildes y separado por guiones"></ion-input>
+
+        <!-- descripcion -->
+        <ion-textarea class="campo" mode="md" fill="outline" label="Descripción" labelPlacement="floating"
+                      [autoGrow]="true" rows="4" placeholder="Cuenta cómo es la especie..."></ion-textarea>
+
+        <!-- fuentes -->
+        <ion-input class="campo" mode="md" fill="outline" type="url" label="Fuentes" labelPlacement="floating"
+                   placeholder="https://es.wikipedia.org/wiki/..."></ion-input>
+
+        <!-- ========== 3. CLASIFICACIÓN ========== -->
+        <ion-text class="titulo-grupo">Clasificación</ion-text>
+
+        <!-- idTipoAgua -->
+        <ion-label class="etiqueta">Tipo de agua</ion-label>
+        <ion-segment value="1" class="campo">
+          <ion-segment-button value="1"><ion-label>Dulce</ion-label></ion-segment-button>
+          <ion-segment-button value="2"><ion-label>Salobre</ion-label></ion-segment-button>
+          <ion-segment-button value="3"><ion-label>Marina</ion-label></ion-segment-button>
+        </ion-segment>
+
+        <!-- idDificultad -->
+        <ion-label class="etiqueta">Dificultad de mantenimiento</ion-label>
+        <ion-segment value="1" class="campo" [scrollable]="true">
+          <ion-segment-button value="1"><ion-label>Fácil</ion-label></ion-segment-button>
+          <ion-segment-button value="2"><ion-label>Media</ion-label></ion-segment-button>
+          <ion-segment-button value="3"><ion-label>Difícil</ion-label></ion-segment-button>
+          <ion-segment-button value="4"><ion-label>Experto</ion-label></ion-segment-button>
+        </ion-segment>
+
+        <!-- idFamilia -->
+        <ion-select class="campo" mode="md" fill="outline" label="Familia" labelPlacement="floating"
+                    interface="action-sheet" cancelText="Cancelar">
+          <ion-select-option [value]="1">Characidae</ion-select-option>
+          <ion-select-option [value]="2">Callichthyidae</ion-select-option>
+          <ion-select-option [value]="3">Osphronemidae</ion-select-option>
+          <ion-select-option [value]="4">Cichlidae</ion-select-option>
+          <ion-select-option [value]="5">Poeciliidae</ion-select-option>
+        </ion-select>
+
+        <!-- idsBiotopos (varios a la vez) -->
+        <ion-select class="campo" mode="md" fill="outline" label="Biotopos" labelPlacement="floating"
+                    [multiple]="true" cancelText="Cancelar" okText="Aceptar">
+          <ion-select-option [value]="1">Amazonas - aguas negras</ion-select-option>
+          <ion-select-option [value]="2">Cuenca del Paraná</ion-select-option>
+          <ion-select-option [value]="3">Arrozales del Sudeste Asiático</ion-select-option>
+          <ion-select-option [value]="4">Arroyos de Taiwán y sur de China</ion-select-option>
+          <ion-select-option [value]="5">Ríos de África occidental</ion-select-option>
+        </ion-select>
+
+        <!-- ========== 4. PARÁMETROS DEL AGUA ========== -->
+        <ion-text class="titulo-grupo">Parámetros del agua</ion-text>
+
+        <ion-list class="tarjeta" lines="none">
+          <!-- temperaturaMin / temperaturaMax -->
+          <ion-item>
+            <ion-range label="Temperatura (°C)" labelPlacement="stacked"
+                       [min]="15" [max]="32" [step]="1" [dualKnobs]="true" [pin]="true" [snaps]="true" [ticks]="false"
+                       [value]="{ lower: 22, upper: 28 }">
+              <ion-note slot="start">15</ion-note>
+              <ion-note slot="end">32</ion-note>
+            </ion-range>
+          </ion-item>
+
+          <!-- phMin / phMax -->
+          <ion-item>
+            <ion-range label="pH" labelPlacement="stacked"
+                       [min]="4" [max]="9" [step]="0.1" [dualKnobs]="true" [pin]="true"
+                       [value]="{ lower: 6, upper: 7.5 }">
+              <ion-note slot="start">4</ion-note>
+              <ion-note slot="end">9</ion-note>
+            </ion-range>
+          </ion-item>
+
+          <!-- ghMin / ghMax -->
+          <ion-item>
+            <ion-range label="Dureza general GH (°dGH)" labelPlacement="stacked"
+                       [min]="0" [max]="30" [step]="1" [dualKnobs]="true" [pin]="true"
+                       [value]="{ lower: 4, upper: 15 }">
+              <ion-note slot="start">0</ion-note>
+              <ion-note slot="end">30</ion-note>
+            </ion-range>
+          </ion-item>
+
+          <!-- khMin / khMax -->
+          <ion-item>
+            <ion-range label="Dureza de carbonatos KH (°dKH)" labelPlacement="stacked"
+                       [min]="0" [max]="20" [step]="1" [dualKnobs]="true" [pin]="true"
+                       [value]="{ lower: 2, upper: 8 }">
+              <ion-note slot="start">0</ion-note>
+              <ion-note slot="end">20</ion-note>
+            </ion-range>
+          </ion-item>
+        </ion-list>
+
+        <!-- ========== 5. TAMAÑO Y ACUARIO ========== -->
+        <ion-text class="titulo-grupo">Tamaño y acuario</ion-text>
+
+        <ion-grid class="campos">
+          <ion-row>
+            <ion-col size="6">
+              <!-- tamanoMaximoCm -->
+              <ion-input class="campo" mode="md" fill="outline" type="number" step="0.1" min="0"
+                         label="Tamaño máx." labelPlacement="floating" placeholder="8.8">
+                <ion-note slot="end">cm</ion-note>
+              </ion-input>
+            </ion-col>
+            <ion-col size="6">
+              <!-- esperanzaVidaAnos -->
+              <ion-input class="campo" mode="md" fill="outline" type="number" step="0.5" min="0"
+                         label="Esperanza de vida" labelPlacement="floating" placeholder="4">
+                <ion-note slot="end">años</ion-note>
+              </ion-input>
+            </ion-col>
+            <ion-col size="6">
+              <!-- volumenMinimoL -->
+              <ion-input class="campo" mode="md" fill="outline" type="number" min="0"
+                         label="Volumen mín." labelPlacement="floating" placeholder="60">
+                <ion-note slot="end">L</ion-note>
+              </ion-input>
+            </ion-col>
+            <ion-col size="6">
+              <!-- largoMinimoAcuarioCm -->
+              <ion-input class="campo" mode="md" fill="outline" type="number" min="0"
+                         label="Largo mín. acuario" labelPlacement="floating" placeholder="60">
+                <ion-note slot="end">cm</ion-note>
+              </ion-input>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <!-- ========== 6. COMPORTAMIENTO ========== -->
+        <ion-text class="titulo-grupo">Comportamiento</ion-text>
+
+        <!-- idDieta -->
+        <ion-select class="campo" mode="md" fill="outline" label="Dieta" labelPlacement="floating"
+                    interface="popover">
+          <ion-select-option [value]="1">Herbívoro</ion-select-option>
+          <ion-select-option [value]="2">Carnívoro</ion-select-option>
+          <ion-select-option [value]="3">Omnívoro</ion-select-option>
+          <ion-select-option [value]="4">Detritívoro</ion-select-option>
+          <ion-select-option [value]="5">Planctívoro</ion-select-option>
+        </ion-select>
+
+        <!-- idTemperamento -->
+        <ion-select class="campo" mode="md" fill="outline" label="Temperamento" labelPlacement="floating"
+                    interface="popover">
+          <ion-select-option [value]="1">Pacífico</ion-select-option>
+          <ion-select-option [value]="2">Semiagresivo</ion-select-option>
+          <ion-select-option [value]="3">Agresivo</ion-select-option>
+          <ion-select-option [value]="4">Territorial</ion-select-option>
+        </ion-select>
+
+        <!-- idNivelNado -->
+        <ion-select class="campo" mode="md" fill="outline" label="Nivel de nado" labelPlacement="floating"
+                    interface="popover">
+          <ion-select-option [value]="1">Superficie</ion-select-option>
+          <ion-select-option [value]="2">Medio</ion-select-option>
+          <ion-select-option [value]="3">Fondo</ion-select-option>
+          <ion-select-option [value]="4">Todos los niveles</ion-select-option>
+        </ion-select>
+
+        <ion-list class="tarjeta">
+          <!-- esCardumen -->
+          <ion-item>
+            <ion-toggle justify="space-between">
+              Vive en cardumen
+              <ion-note class="ayuda">Necesita compañeros de su especie</ion-note>
+            </ion-toggle>
+          </ion-item>
+
+          <!-- tamanoMinimoGrupo -->
+          <ion-item>
+            <ion-input type="number" min="1" label="Grupo mínimo" placeholder="2" class="ion-text-end">
+              <ion-note slot="end">ejemplares</ion-note>
+            </ion-input>
+          </ion-item>
+
+          <!-- comePlantas -->
+          <ion-item>
+            <ion-toggle justify="space-between">Come plantas</ion-toggle>
+          </ion-item>
+
+          <!-- comeInvertebrados -->
+          <ion-item>
+            <ion-toggle justify="space-between">Come invertebrados</ion-toggle>
+          </ion-item>
+
+          <!-- esSaltador -->
+          <ion-item lines="none">
+            <ion-toggle justify="space-between">
+              Es saltador
+              <ion-note class="ayuda">El acuario necesita tapa</ion-note>
+            </ion-toggle>
+          </ion-item>
+        </ion-list>
+
+        <!-- ========== 7. REPRODUCCIÓN ========== -->
+        <ion-text class="titulo-grupo">Reproducción</ion-text>
+
+        <!-- idTipoReproduccion -->
+        <ion-select class="campo" mode="md" fill="outline" label="Tipo de reproducción" labelPlacement="floating"
+                    interface="action-sheet" cancelText="Cancelar">
+          <ion-select-option [value]="1">Ovíparo dispersor</ion-select-option>
+          <ion-select-option [value]="2">Ovíparo de huevos adherentes</ion-select-option>
+          <ion-select-option [value]="3">Nido de burbujas</ion-select-option>
+          <ion-select-option [value]="4">Incubador bucal</ion-select-option>
+          <ion-select-option [value]="5">Desovador en cueva</ion-select-option>
+          <ion-select-option [value]="6">Vivíparo</ion-select-option>
+          <ion-select-option [value]="7">Killi anual</ion-select-option>
+          <ion-select-option [value]="8">No se reproduce en cautividad</ion-select-option>
+        </ion-select>
+
+        <!-- idDificultadReproduccion -->
+        <ion-label class="etiqueta">Dificultad de reproducción</ion-label>
+        <ion-segment value="2" class="campo" [scrollable]="true">
+          <ion-segment-button value="1"><ion-label>Fácil</ion-label></ion-segment-button>
+          <ion-segment-button value="2"><ion-label>Media</ion-label></ion-segment-button>
+          <ion-segment-button value="3"><ion-label>Difícil</ion-label></ion-segment-button>
+          <ion-segment-button value="4"><ion-label>Experto</ion-label></ion-segment-button>
+        </ion-segment>
+
+        <!-- dimorfismoSexual -->
+        <ion-textarea class="campo" mode="md" fill="outline" label="Dimorfismo sexual" labelPlacement="floating"
+                      [autoGrow]="true" rows="2" placeholder="Cómo distinguir macho y hembra"></ion-textarea>
+
+        <!-- notasReproduccion -->
+        <ion-textarea class="campo" mode="md" fill="outline" label="Notas de reproducción" labelPlacement="floating"
+                      [autoGrow]="true" rows="3" placeholder="Condiciones de cría, cuidado de la puesta..."></ion-textarea>
+
+        <!-- ========== 8. CONSERVACIÓN Y PUBLICACIÓN ========== -->
+        <ion-text class="titulo-grupo">Conservación y publicación</ion-text>
+
+        <!-- idEstadoConservacion -->
+        <ion-select class="campo" mode="md" fill="outline" label="Estado de conservación (UICN)" labelPlacement="floating"
+                    interface="action-sheet" cancelText="Cancelar">
+          <ion-select-option [value]="1">No evaluado (NE)</ion-select-option>
+          <ion-select-option [value]="2">Datos insuficientes (DD)</ion-select-option>
+          <ion-select-option [value]="3">Preocupación menor (LC)</ion-select-option>
+          <ion-select-option [value]="4">Casi amenazado (NT)</ion-select-option>
+          <ion-select-option [value]="5">Vulnerable (VU)</ion-select-option>
+          <ion-select-option [value]="6">En peligro (EN)</ion-select-option>
+          <ion-select-option [value]="7">En peligro crítico (CR)</ion-select-option>
+          <ion-select-option [value]="8">Extinto en estado silvestre (EW)</ion-select-option>
+          <ion-select-option [value]="9">Extinto (EX)</ion-select-option>
+        </ion-select>
+
+        <!-- publicada -->
+        <ion-list class="tarjeta">
+          <ion-item lines="none">
+            <ion-toggle justify="space-between" [checked]="true">
+              Publicar la ficha
+              <ion-note class="ayuda">Si no, queda como borrador</ion-note>
+            </ion-toggle>
+          </ion-item>
+        </ion-list>
+
+        <!-- idCreadoPor no se pide: saldrá del usuario que ha iniciado sesión -->
+
+        <ion-button class="boton-guardar" expand="block" shape="round">
+          <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+          Crear especie
+        </ion-button>
+
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+
 </ion-content>

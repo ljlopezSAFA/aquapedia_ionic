@@ -112,3 +112,96 @@ ion-text.titulo-grupo { display: block; }
   padding: 0 16px 28px;
 }
 .todo-el-ancho { grid-column: 1 / -1; }
+
+
+.contenido { padding: 0 16px 40px; }
+
+
+ion-modal {
+
+  ion-content.formulario {
+    --background: var(--ion-color-light);
+  }
+
+  /* Tipo de organismo: segmento grande con icono */
+  ion-segment.tipo {
+    margin-bottom: 8px;
+
+    ion-segment-button {
+      min-height: 64px;
+      --indicator-color: var(--ion-color-primary);
+      --color-checked: var(--ion-color-primary-contrast);
+    }
+
+    ion-icon {
+      font-size: 1.4rem;
+    }
+  }
+
+  /* Títulos de cada bloque */
+  ion-text.titulo-grupo {
+    display: block;
+    margin: 24px 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ion-color-primary);
+  }
+
+  /* Etiqueta encima de los segmentos */
+  ion-label.etiqueta {
+    display: block;
+    margin: 4px 4px 6px;
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+  }
+
+  /* Separación entre campos */
+  .campo {
+    margin-bottom: 14px;
+    --background: var(--ion-background-color, #fff);
+    --border-radius: 12px;
+  }
+
+  ion-segment.campo {
+    border-radius: 12px;
+  }
+
+  /* Rejilla de dos columnas sin el padding extra del grid */
+  ion-grid.campos {
+    --ion-grid-padding: 0;
+    --ion-grid-column-padding: 0;
+
+    ion-col:nth-child(odd)  { padding-right: 6px; }
+    ion-col:nth-child(even) { padding-left: 6px; }
+  }
+
+  /* Listas con aspecto de tarjeta (toggles y rangos) */
+  ion-list.tarjeta {
+    margin-bottom: 14px;
+    padding: 4px 0;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  ion-range {
+    --bar-height: 6px;
+    --bar-border-radius: 3px;
+    --knob-size: 24px;
+    padding-top: 6px;
+  }
+
+  ion-note.ayuda {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: 2px;
+  }
+
+  .boton-guardar {
+    margin: 28px 0 24px;
+    --box-shadow: 0 6px 16px rgba(var(--ion-color-primary-rgb), 0.3);
+    height: 50px;
+    font-weight: 600;
+  }
+}

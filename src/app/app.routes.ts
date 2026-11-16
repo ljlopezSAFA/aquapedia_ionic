@@ -42,6 +42,11 @@ export const routes: Routes = [
         loadComponent: () => import('./paginas/perfil/perfil.page').then(m => m.PerfilPage) },
 
       { path: '', redirectTo: 'especies', pathMatch: 'full' },
+
+      {
+        path: 'familias',
+        loadComponent: () => import('./paginas/familias/familias.page').then(m => m.FamiliasPage)
+      },
     ],
   },
 
@@ -52,4 +57,5 @@ export const routes: Routes = [
   // ── Cualquier otra dirección: SIEMPRE LA ÚLTIMA ────────────────
   { path: '**',
     loadComponent: () => import('./paginas/no-encontrada/no-encontrada.page').then(m => m.NoEncontradaPage) },
+
 ];
