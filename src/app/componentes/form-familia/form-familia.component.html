@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar.emit()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>{{ modoEdicion() ? 'Editar familia' : 'Nueva familia' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [strong]="true" [disabled]="guardando()" (click)="enviar()">
+        @if (guardando()) { <ion-spinner name="crescent"></ion-spinner> } @else { Guardar }
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="formulario">
+  <form [formGroup]="form" (ngSubmit)="enviar()">
+
+    <!-- Error del servidor (nombre repetido, sin conexión…) -->
+    @if (error()) {
+      <ion-item class="error-servidor" lines="none" color="danger">
+        <ion-icon slot="start" name="alert-circle-outline"></ion-icon>
+        <ion-label class="ion-text-wrap">{{ error() }}</ion-label>
+      </ion-item>
+    }
+
+    <!-- ========== TIPO DE ORGANISMO · idOrganismo ========== -->
+    <ion-text class="titulo-grupo">Tipo de organismo</ion-text>
+    <ion-segment formControlName="idOrganismo" class="tipo">
+      @for (t of TIPOS; track t.id) {
+        <ion-segment-button [value]="t.id" layout="icon-top">
+          <ion-icon [name]="t.icono"></ion-icon>
+          <ion-label>{{ t.nombre }}</ion-label>
+        </ion-segment-button>
+      }
+    </ion-segment>
+
+    <!-- ========== DATOS TAXONÓMICOS ========== -->
+    <ion-text class="titulo-grupo">Datos taxonómicos</ion-text>
+
+    <!-- nombre -->
+    <ion-input class="campo" mode="md" fill="outline" formControlName="nombre"
+               label="Nombre de la familia" labelPlacement="floating" placeholder="Ej.: Cichlidae"
+               [counter]="true" maxlength="100" autocapitalize="words"
+               helperText="En latín, como en los libros: Characidae, Araceae…"
+               [errorText]="errorDe('nombre')"></ion-input>
+
+    <!-- orden -->
+    <ion-input class="campo" mode="md" fill="outline" formControlName="orden"
+               label="Orden (opcional)" labelPlacement="floating" placeholder="Ej.: Cichliformes"
+               helperText="Orden taxonómico al que pertenece la familia"
+               [errorText]="errorDe('orden')"></ion-input>
+
+    <!-- descripcion -->
+    <ion-textarea class="campo" mode="md" fill="outline" formControlName="descripcion"
+                  label="Descripción (opcional)" labelPlacement="floating"
+                  placeholder="Rasgos comunes, distribución, especies conocidas…"
+                  [autoGrow]="true" rows="4" [counter]="true" maxlength="500"
+                  [errorText]="errorDe('descripcion')"></ion-textarea>
+
+    <ion-button type="submit" expand="block" class="boton-guardar" [disabled]="guardando()">
+      @if (guardando()) {
+        <ion-spinner name="crescent"></ion-spinner>
+      } @else {
+        <ion-icon slot="start" name="checkmark"></ion-icon>
+        {{ modoEdicion() ? 'Guardar cambios' : 'Crear familia' }}
+      }
+    </ion-button>
+  </form>
+</ion-content>

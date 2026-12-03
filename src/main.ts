@@ -5,6 +5,7 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -13,5 +14,6 @@ bootstrapApplication(AppComponent, {
     provideIonicAngular({ mode: 'ios', backButtonText: 'Atrás' }),
     // withComponentInputBinding: los parámetros de la ruta (:id) llegan como input()
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
+    provideHttpClient(withInterceptors([]))
   ],
 });

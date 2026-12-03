@@ -1,25 +1,39 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {Familia} from "../../modelos/familia";
-import {IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle} from "@ionic/angular";
+import {Component, computed, inject, input} from '@angular/core';
+import {IonIcon, IonItem, IonLabel, IonNote} from '@ionic/angular';
+import {FamiliaDato} from '../../modelos/familia';
+import {TIPOS_ORGANISMO} from '../../datos/catalogos';
+import {MiniaturaComponent} from '../miniatura/miniatura.component';
+import {FamiliaService} from "../../servicios/familia-service";
+import {AvisoService} from "../../servicios/aviso-service";
 
+/** Una fila de la lista de familias. Solo muestra: recibe la familia con input(). */
 @Component({
   selector: 'app-tarjeta-familia',
   templateUrl: './tarjeta-familia.component.html',
   styleUrls: ['./tarjeta-familia.component.scss'],
-  imports: [
-    IonCard,
-    IonCardHeader,
-    IonCardTitle,
-    IonCardSubtitle,
-    IonCardContent
-  ],
+  imports: [IonItem, IonLabel, IonNote, MiniaturaComponent, IonIcon],
 })
-export class TarjetaFamiliaComponent  implements OnInit {
+export class TarjetaFamiliaComponent {
+  familia = input.required<FamiliaDato>();
 
-  @Input() familia!: Familia;
+  private service = inject(FamiliaService);
+  private avisoService = inject(AvisoService);
 
-  constructor() { }
 
-  ngOnInit() {}
+  icono = computed(() =>
+    TIPOS_ORGANISMO.find(t => t.codigo === this.familia().tipoOrganismo.codigo)?.icono ?? 'help-outline'
+  );
+
+
+  borrarFamilia(id:number){
+    this.service.borrar(id).subscribe({
+      next: value => {
+        console.log("borrado");
+        this.avisoService.exito("Familia borrada correctamente");
+      }
+
+    })
+  }
+
 
 }

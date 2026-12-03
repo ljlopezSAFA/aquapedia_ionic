@@ -1,26 +1,139 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>familias</ion-title>
+    <ion-title>Familias</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">familias</ion-title>
+      <ion-title size="large">Familias</ion-title>
     </ion-toolbar>
   </ion-header>
 
+  <!--========== BUSCADOR AVANZADO ========== -->
+  <ion-accordion-group class="busqueda" value="filtros">
+    <ion-accordion value="filtros">
+      <ion-item slot="header" lines="none">
+        <ion-icon slot="start" name="options-outline" color="primary"></ion-icon>
+        <ion-label>Búsqueda avanzada</ion-label>
+        @if (filtrando()) {
+          <ion-note slot="end">Filtrando</ion-note>
+        }
+      </ion-item>
 
+      <ion-grid slot="content" class="filtros">
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-input class="campo" mode="md" fill="outline" label="Nombre" labelPlacement="floating"
+                       placeholder="Ej.: Cichlidae" [clearInput]="true"
+                       [(ngModel)]="nombre"
+                       (keyup.enter)="buscar()"></ion-input>
+          </ion-col>
+          <ion-col size="12" size-md="6">
+            <ion-input class="campo" mode="md" fill="outline" label="Orden" labelPlacement="floating"
+                       placeholder="Ej.: Cichliformes" [clearInput]="true"
+                       [(ngModel)]="orden"
+                       (keyup.enter)="buscar()"></ion-input>
+          </ion-col>
+          <ion-col size="12">
+            <ion-select class="campo" mode="md" fill="outline" label="Tipo de organismo" labelPlacement="floating"
+                        interface="popover"
+                        [ngModel]="idTipo()"
+                        (ngModelChange)="idTipo.set($event);">
+              <ion-select-option [value]="null">Todos</ion-select-option>
+              @for (t of tipos(); track t.id) {
+                <ion-select-option [value]="t.id">{{ t.nombre }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-col>
+        </ion-row>
 
-  @for (f of familias; track f.nombre) {
-    <app-tarjeta-familia [familia]="f" ></app-tarjeta-familia>
+        <ion-row class="pie-filtros">
+          <ion-button expand="block" (click)="buscar()">
+            <ion-icon slot="start" name="search-outline"></ion-icon>
+            Buscar
+          </ion-button>
+          @if (!cargando()) {
+            <ion-note>{{ familias().length }} {{ familias().length === 1 ? 'familia' : 'familias' }}</ion-note>
+          }
+          <ion-button fill="clear" size="small" [disabled]="!filtrando()" (click)="limpiarFiltros()">
+            Limpiar filtros
+          </ion-button>
+        </ion-row>
+      </ion-grid>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <!-- ========== LISTADO ========== -->
+  @if (cargando()) {
+    <div class="centrado">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+  } @else if (error()) {
+    <app-estado-vacio icono="cloud-offline-outline" titulo="No se han podido cargar las familias"
+                      texto="Comprueba que la API está arrancada."/>
+        <div class="centrado">
+            <ion-button fill="outline" (click)="reintentar()">
+              <ion-icon slot="start" name="refresh-outline"></ion-icon>
+              Reintentar
+            </ion-button>
+          </div>
+
+  } @else {
+    <ion-list [inset]="true">
+      @for (f of familias(); track f.id) {
+        <app-tarjeta-familia [familia]="f"/>
+
+      } @empty {
+                @if (filtrando()) {
+                    <app-estado-vacio icono="search-outline" titulo="Ninguna familia coincide"
+                                      texto="Prueba con otro nombre o quita los filtros."/>
+                  } @else {
+                    <app-estado-vacio icono="git-branch-outline" titulo="Aún no hay familias"
+                                      texto="Cuando se den de alta aparecerán aquí."/>
+                  }
+      }
+    </ion-list>
   }
 
 
-
-
-
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="nueva()"><ion-icon name="add"></ion-icon></ion-fab-button>
+  </ion-fab>
+  <ion-modal [isOpen]="modalAbierto()" (didDismiss)="modalAbierto.set(false)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start"><ion-button (click)="modalAbierto.set(false)">Cancelar</ion-button>
+          </ion-buttons>
+            <ion-title>Nueva familia</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        @if (errorFormulario()) {
+          <ion-note color="danger">{{ errorFormulario() }}</ion-note>
+        }
+        <ion-input class="campo" mode="md" fill="outline" label="Nombre" labelPlacement="floating"
+                   [(ngModel)]="formulario.nombre"></ion-input>
+        <ion-input class="campo" mode="md" fill="outline" label="Orden" labelPlacement="floating"
+                   [(ngModel)]="formulario.orden"></ion-input>
+        <ion-select class="campo" mode="md" fill="outline" label="Tipo de organismo" labelPlacement="floating"
+                    interface="popover" [(ngModel)]="formulario.idOrganismo">
+          @for (t of tipos(); track t.id) {
+            <ion-select-option [value]="t.id">{{ t.nombre }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-textarea class="campo" mode="md" fill="outline" label="Descripción" labelPlacement="floating"
+                      [autoGrow]="true" [(ngModel)]="formulario.descripcion"></ion-textarea>
+        <ion-button expand="block" (click)="guardar()"
+                    [disabled]="formulario.nombre.trim() === '' || guardando()">
+          Guardar
+        </ion-button>
+      </ion-content>
+      </ng-template>
+  </ion-modal>
 
 
 </ion-content>

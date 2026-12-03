@@ -7,7 +7,7 @@ import {
   // Generales
   add, checkmark, notificationsOutline, searchOutline, heart, heartOutline, optionsOutline, refreshOutline,
   closeCircle, checkmarkCircle, checkmarkCircleOutline, warning, warningOutline, alertCircleOutline,
-  informationCircleOutline, addCircleOutline, removeCircleOutline, cubeOutline, sparkles,
+  informationCircleOutline, addCircleOutline, removeCircleOutline, cubeOutline, sparkles,trashOutline,
   // Login
   mailOutline, lockClosedOutline,
   // Especies
@@ -18,6 +18,8 @@ import {
   ellipseOutline, brushOutline, thumbsUpOutline, thumbsDownOutline,
   // Perfil
   moonOutline, imagesOutline,
+  // Familias
+  gitBranchOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -33,12 +35,13 @@ export class AppComponent {
       add, checkmark, notificationsOutline, searchOutline, heart, heartOutline, optionsOutline, refreshOutline,
       closeCircle, checkmarkCircle, checkmarkCircleOutline, warning, warningOutline, alertCircleOutline,
       informationCircleOutline, addCircleOutline, removeCircleOutline, cubeOutline, sparkles,
-      mailOutline, lockClosedOutline,
+      mailOutline, lockClosedOutline,trashOutline,
       fishOutline, leafOutline, bugOutline, thermometerOutline, flaskOutline, resizeOutline,
       happyOutline, shieldOutline, flashOutline, arrowUpOutline, arrowDownOutline, removeOutline, sunny, sunnyOutline,
       calendarOutline, filterOutline, flameOutline, bulbOutline, cloudOutline, layersOutline, beakerOutline,
       ellipseOutline, brushOutline, thumbsUpOutline, thumbsDownOutline,
       moonOutline, imagesOutline,
+      gitBranchOutline,
     });
   }
 }

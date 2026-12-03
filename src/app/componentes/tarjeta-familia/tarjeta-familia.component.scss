@@ -1,14 +1,50 @@
-ion-card{
-  background-color: #0c667f;
-  color: white;
+:host { display: block; }
+
+ion-item {
+  --padding-top: 8px;
+  --padding-bottom: 8px;
 }
 
-ion-card-title{
-  color: white;
+app-miniatura { margin-inline-end: 14px; }
+
+ion-label {
+  white-space: normal;
+
+  h3 {
+    font-family: var(--app-fuente-titulos);
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    display: -webkit-box;            /* como mucho dos líneas de descripción */
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  p.sin-descripcion { font-style: italic; opacity: .7; }
 }
 
+ion-note.orden {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  --color: var(--ion-color-primary);
+}
 
-ion-card-subtitle{
-  color: #bf7917;
-  font-weight: bold;
+ion-note.id {
+  font-size: 12px;
+  font-weight: 600;
+  --color: var(--app-texto-suave);
+}
+
+/* Cada fila es su propio componente: Ionic cree que todas son la última y les quita
+   la línea. Se la devolvemos a todas menos a la última de verdad. */
+:host(:not(:last-child)) ion-item {
+  --inner-border-width: 0 0 0.55px 0;
+  --border-color: var(--app-borde);
 }

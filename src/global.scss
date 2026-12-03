@@ -140,3 +140,52 @@ ion-fab-button {
 @media (prefers-reduced-motion: reduce) {
   .entrada { animation: none; }
 }
+
+
+
+/* ===== Avisos (toast) ===== */
+ion-toast.aviso {
+  --background: var(--ion-item-background, var(--ion-background-color, #ffffff));
+  --color: var(--ion-text-color, #1f2a37);
+  --border-radius: 14px;
+  --box-shadow: 0 12px 32px rgba(15, 30, 45, 0.18);
+  --width: calc(100% - 32px);
+  --max-width: 440px;
+}
+
+ion-toast.aviso::part(container) {
+  border-left: 6px solid var(--acento);
+  padding: 4px 4px 4px 6px;
+}
+
+ion-toast.aviso::part(icon) {
+  color: var(--acento);
+  font-size: 26px;
+}
+
+ion-toast.aviso::part(header) {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+ion-toast.aviso::part(message) {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+ion-toast.aviso::part(button) {
+  color: var(--acento);
+  font-weight: 700;
+  text-transform: none;
+}
+
+ion-toast.aviso::part(button cancel) {
+  color: var(--ion-color-medium);
+}
+
+/* Un color por tipo */
+ion-toast.aviso-exito { --acento: var(--ion-color-success); }
+ion-toast.aviso-error { --acento: var(--ion-color-danger); }
+ion-toast.aviso-aviso { --acento: var(--ion-color-warning); }
+ion-toast.aviso-info  { --acento: var(--ion-color-primary); }

@@ -1,0 +1,34 @@
+ion-content.formulario {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-bottom: 32px;
+}
+
+ion-text.titulo-grupo {
+  display: block;
+  margin: 22px 4px 10px;
+}
+
+/* Tipo de organismo: segmento grande con icono */
+ion-segment.tipo {
+  ion-segment-button {
+    min-height: 68px;
+    --indicator-color: var(--ion-color-primary);
+    --color-checked: var(--ion-color-primary-contrast);
+  }
+  ion-icon { font-size: 22px; }
+}
+
+/* Aviso del servidor arriba del formulario */
+ion-item.error-servidor {
+  margin-top: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  --min-height: 48px;
+}
+
+.boton-guardar {
+  margin-top: 24px;
+  --border-radius: 14px;
+  font-weight: 600;
+}

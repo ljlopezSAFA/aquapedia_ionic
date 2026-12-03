@@ -1,12 +1,17 @@
+<ion-item>
+  <app-miniatura slot="start" [icono]="icono()" [tamano]="48" />
+
+  <ion-label>
+    <h3>{{ familia().nombre }}</h3>
+    @if (familia().orden) {
+      <ion-note class="orden">Orden {{ familia().orden }}</ion-note>
+    }
+    <p [class.sin-descripcion]="!familia().descripcion">
+      {{ familia().descripcion || 'Sin descripción' }}
+    </p>
+  </ion-label>
 
 
-<ion-card>
-  <ion-card-header>
-    <ion-card-title>{{familia.nombre}}</ion-card-title>
-    <ion-card-subtitle>{{ familia.catalogo }}</ion-card-subtitle>
-  </ion-card-header>
+    <ion-icon slot="end" color="danger" size="small"  name="trash-outline" (click)="borrarFamilia(familia().id)"></ion-icon>
 
-  <ion-card-content>
-    {{familia.descripcion}}
-  </ion-card-content>
-</ion-card>
+</ion-item>

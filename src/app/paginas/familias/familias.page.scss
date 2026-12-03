@@ -1,1 +1,31 @@
+ion-accordion-group.busqueda {
+  margin: 8px 16px 0;
 
+  ion-accordion {
+    border-radius: var(--app-radio);
+    box-shadow: var(--app-sombra);
+    background: var(--app-superficie);
+  }
+
+  ion-item[slot='header'] {
+    --background: var(--app-superficie);
+    font-weight: 600;
+  }
+}
+
+ion-grid.filtros {
+  padding: 4px 8px 8px;
+  background: var(--app-superficie);
+
+  .campo { margin-bottom: 0; }
+}
+
+ion-row.pie-filtros {
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+
+  ion-note { font-size: 13px; font-weight: 600; }
+}
+
+ion-list { margin-top: 12px; }

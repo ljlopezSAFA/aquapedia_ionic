@@ -154,7 +154,7 @@
                   <app-selector-chips [opciones]="OP_DIETA" [(seleccion)]="filtros.dieta" />
 
                   <ion-item class="campo-select">
-                    <ion-select label="Familia" [multiple]="true" interface="alert" placeholder="Todas"
+                    <ion-select label="FamiliaService" [multiple]="true" interface="alert" placeholder="Todas"
                                 cancelText="Cancelar" okText="Aceptar" [(ngModel)]="filtros.familia">
                       @for (o of opcionesFamilia; track o.valor) {
                         <ion-select-option [value]="o.valor">{{ o.texto }}</ion-select-option>
