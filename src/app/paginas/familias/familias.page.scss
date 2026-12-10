@@ -29,3 +29,23 @@ ion-row.pie-filtros {
 }
 
 ion-list { margin-top: 12px; }
+
+
+.error-general {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.error-campo {
+  display: block;
+  margin: -8px 0 12px 4px;
+  font-size: 12px;
+}
+
+
+ion-content {
+  --padding-bottom: 88px;
+}

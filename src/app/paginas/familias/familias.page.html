@@ -74,65 +74,91 @@
   } @else if (error()) {
     <app-estado-vacio icono="cloud-offline-outline" titulo="No se han podido cargar las familias"
                       texto="Comprueba que la API está arrancada."/>
-        <div class="centrado">
-            <ion-button fill="outline" (click)="reintentar()">
-              <ion-icon slot="start" name="refresh-outline"></ion-icon>
-              Reintentar
-            </ion-button>
-          </div>
+    <div class="centrado">
+      <ion-button fill="outline" (click)="reintentar()">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Reintentar
+      </ion-button>
+    </div>
 
   } @else {
     <ion-list [inset]="true">
       @for (f of familias(); track f.id) {
-        <app-tarjeta-familia [familia]="f"/>
+        <app-tarjeta-familia [familia]="f"
+                             (editar)="editar($event)"
+                             (borrar)="confirmarBorrado($event)"/>
 
       } @empty {
-                @if (filtrando()) {
-                    <app-estado-vacio icono="search-outline" titulo="Ninguna familia coincide"
-                                      texto="Prueba con otro nombre o quita los filtros."/>
-                  } @else {
-                    <app-estado-vacio icono="git-branch-outline" titulo="Aún no hay familias"
-                                      texto="Cuando se den de alta aparecerán aquí."/>
-                  }
+        @if (filtrando()) {
+          <app-estado-vacio icono="search-outline" titulo="Ninguna familia coincide"
+                            texto="Prueba con otro nombre o quita los filtros."/>
+        } @else {
+          <app-estado-vacio icono="git-branch-outline" titulo="Aún no hay familias"
+                            texto="Cuando se den de alta aparecerán aquí."/>
+        }
       }
     </ion-list>
   }
 
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button (click)="nueva()"><ion-icon name="add"></ion-icon></ion-fab-button>
+    <ion-fab-button (click)="nueva()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
   </ion-fab>
   <ion-modal [isOpen]="modalAbierto()" (didDismiss)="modalAbierto.set(false)">
     <ng-template>
       <ion-header>
         <ion-toolbar>
-          <ion-buttons slot="start"><ion-button (click)="modalAbierto.set(false)">Cancelar</ion-button>
+          <ion-buttons slot="start">
+            <ion-button (click)="modalAbierto.set(false)">Cancelar</ion-button>
           </ion-buttons>
-            <ion-title>Nueva familia</ion-title>
+          <ion-title>{{ idEditando === null ? 'Nueva familia' : 'Editar familia' }}</ion-title>
         </ion-toolbar>
       </ion-header>
       <ion-content class="ion-padding">
+
         @if (errorFormulario()) {
-          <ion-note color="danger">{{ errorFormulario() }}</ion-note>
+          <ion-note color="danger" class="error-general">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            {{ errorFormulario() }}
+          </ion-note>
         }
+
         <ion-input class="campo" mode="md" fill="outline" label="Nombre" labelPlacement="floating"
                    [(ngModel)]="formulario.nombre"></ion-input>
+        @if (erroresCampo()['nombre']) {
+          <ion-note color="danger" class="error-campo">{{ erroresCampo()['nombre'] }}</ion-note>
+        }
+
         <ion-input class="campo" mode="md" fill="outline" label="Orden" labelPlacement="floating"
                    [(ngModel)]="formulario.orden"></ion-input>
+        @if (erroresCampo()['orden']) {
+          <ion-note color="danger" class="error-campo">{{ erroresCampo()['orden'] }}</ion-note>
+        }
+
         <ion-select class="campo" mode="md" fill="outline" label="Tipo de organismo" labelPlacement="floating"
                     interface="popover" [(ngModel)]="formulario.idOrganismo">
           @for (t of tipos(); track t.id) {
             <ion-select-option [value]="t.id">{{ t.nombre }}</ion-select-option>
           }
         </ion-select>
+        @if (erroresCampo()['idOrganismo']) {
+          <ion-note color="danger" class="error-campo">{{ erroresCampo()['idOrganismo'] }}</ion-note>
+        }
+
         <ion-textarea class="campo" mode="md" fill="outline" label="Descripción" labelPlacement="floating"
                       [autoGrow]="true" [(ngModel)]="formulario.descripcion"></ion-textarea>
+        @if (erroresCampo()['descripcion']) {
+          <ion-note color="danger" class="error-campo">{{ erroresCampo()['descripcion'] }}</ion-note>
+        }
+
         <ion-button expand="block" (click)="guardar()"
                     [disabled]="formulario.nombre.trim() === '' || guardando()">
           Guardar
         </ion-button>
       </ion-content>
-      </ng-template>
+    </ng-template>
   </ion-modal>
 
 

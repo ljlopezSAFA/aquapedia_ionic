@@ -38,7 +38,9 @@ export class AvisoService {
 
 
   errorApi(err: any, porDefecto = 'No se ha podido completar la operación') {
-    return this.error(err?.error?.detail ?? porDefecto);
+    return this.error(err?.error?.detail ?? porDefecto, {
+      titulo: err?.error?.title ?? 'Algo ha fallado',
+    });
   }
 
 

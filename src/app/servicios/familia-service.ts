@@ -45,28 +45,14 @@ export class FamiliaService {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // crear(dto: FamiliaRequest): Observable<any>{
-  //   return this.http.post("/api/familias/crear", dto);
-  // }
-
-
   borrar(id:number):Observable<any>{
     return  this.http.patch("/api/familias/"+ id,{})
   }
 
+
+  actualizar(id: number, datos: FamiliaRequest): Observable<FamiliaDato> {
+    return this.http.put<FamiliaDato>(`/${id}`, datos);
+  }
 
 
 

@@ -1,5 +1,5 @@
-import {Component, computed, inject, input} from '@angular/core';
-import {IonIcon, IonItem, IonLabel, IonNote} from '@ionic/angular';
+import {Component, computed, inject, input, output} from '@angular/core';
+import {IonButton, IonIcon, IonItem, IonLabel, IonNote} from '@ionic/angular';
 import {FamiliaDato} from '../../modelos/familia';
 import {TIPOS_ORGANISMO} from '../../datos/catalogos';
 import {MiniaturaComponent} from '../miniatura/miniatura.component';
@@ -11,10 +11,12 @@ import {AvisoService} from "../../servicios/aviso-service";
   selector: 'app-tarjeta-familia',
   templateUrl: './tarjeta-familia.component.html',
   styleUrls: ['./tarjeta-familia.component.scss'],
-  imports: [IonItem, IonLabel, IonNote, MiniaturaComponent, IonIcon],
+  imports: [IonItem, IonLabel, IonNote, MiniaturaComponent, IonIcon, IonButton],
 })
 export class TarjetaFamiliaComponent {
   familia = input.required<FamiliaDato>();
+  borrar = output<FamiliaDato>();
+  editar = output<FamiliaDato>();
 
   private service = inject(FamiliaService);
   private avisoService = inject(AvisoService);

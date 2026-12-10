@@ -1,5 +1,6 @@
 import {Component, computed, inject, signal} from '@angular/core';
 import {
+  AlertController,
   IonAccordion,
   IonAccordionGroup,
   IonButton, IonButtons,
@@ -74,14 +75,19 @@ export class FamiliasPage implements ViewWillEnter {
   limpiar = signal<boolean>(false);
 
 
-
   //MODAL
-  modalAbierto = signal(false); // se cierra dentro de un subscribe → signal
+  modalAbierto = signal(false);
   guardando = signal(false);
   errorFormulario = signal('');
-  formulario: FamiliaRequest = this.vacio(); // lo rellena el usuario con ngModel
+  erroresCampo = signal<Record<string, string>>({});
+  formulario: FamiliaRequest = this.vacio();
+
+  //EDICIÓN
+  idEditando: number | null = null;
 
 
+  //Controlador de Alertas Ionic
+  private alertCtrl = inject(AlertController);
 
 
   ionViewWillEnter() {
@@ -146,69 +152,82 @@ export class FamiliasPage implements ViewWillEnter {
   }
 
 
+
+
   nueva() {
+    this.idEditando = null;
     this.formulario = this.vacio();
     this.errorFormulario.set('');
+    this.erroresCampo.set({});
     this.modalAbierto.set(true);
   }
 
-
-
-  guardar(){
+  guardar() {
     this.guardando.set(true);
-    this.service.crear(this.formulario).subscribe({
-      next: datos => {
+    this.errorFormulario.set('');
+    this.erroresCampo.set({});
+
+    const peticion = this.idEditando === null
+      ? this.service.crear(this.formulario)
+      : this.service.actualizar(this.idEditando, this.formulario);
+
+    peticion.subscribe({
+      next: () => {
         this.guardando.set(false);
         this.modalAbierto.set(false);
-        this.cargarFamilias();
-        this.avisoService.exito("Se ha guardado la familia correctamente ")
+        this.reintentar();
+        this.avisoService.exito(this.idEditando === null
+          ? 'Se ha creado la familia correctamente'
+          : 'Se han guardado los cambios');
       },
-      error: (err) => {
+      error: err => {
         this.guardando.set(false);
-        this.error.set(true);
-        this.errorFormulario.set(err.error.errores.descripcion);
-        console.log(err);
-      }
-    })
-
-
-
-
+        this.errorFormulario.set(err.error?.detail ?? 'No se ha podido guardar la familia');
+        this.erroresCampo.set(err.error?.errores ?? {});
+      },
+    });
   }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // guardar() {
-  //   this.guardando.set(true);
-  //   this.service.crear(this.formulario).subscribe({
-  //     next: () => {
-  //       this.guardando.set(false);
-  //       this.modalAbierto.set(false); // cerrar
-  //       this.ionViewWillEnter(); // recargar la lista (receta 1)
-  //       this.avisoService.exito('Se ha creado la familia correctamente',
-  //         { titulo: '¡Éxito!', posicion: 'top', duracion: 3000 });
-  //     },
-  //     error: err => {
-  //       this.guardando.set(false);
-  //       this.errorFormulario.set(err.error?.detail ?? 'No se ha podido guardar');
-  //     },
-  //   });
-  // }
-
   vacio(): FamiliaRequest {
     return {nombre: '', orden: '', idOrganismo: 1, descripcion: ''};
+  }
+
+
+  async confirmarBorrado(f: FamiliaDato) {
+    const alerta = await this.alertCtrl.create({
+      header: `¿Borrar ${f.nombre}?`,
+      message: 'Esta acción no se puede deshacer.',
+      buttons: [
+        {text: 'Cancelar', role: 'cancel'},
+        {text: 'Borrar', role: 'destructive', handler: () => this.borrarFamilia(f)},
+      ],
+    });
+    await alerta.present();
+  }
+
+  borrarFamilia(f: FamiliaDato) {
+    this.service.borrar(f.id).subscribe({
+      next: () => {
+        this.cargarFamilias();
+        this.avisoService.exito(`${f.nombre} se ha borrado`);
+      },
+      error: err => this.avisoService.errorApi(err, 'No se ha podido borrar la familia'),
+    });
+  }
+
+
+  editar(f: FamiliaDato) {
+    this.idEditando = f.id;
+    this.formulario = {
+      nombre: f.nombre,
+      orden: f.orden ?? '',
+      idOrganismo: f.tipoOrganismo.id,
+      descripcion: f.descripcion ?? '',
+    };
+    this.errorFormulario.set('');
+    this.erroresCampo.set({});
+    this.modalAbierto.set(true);
   }
 
 

@@ -1,5 +1,5 @@
 <ion-item>
-  <app-miniatura slot="start" [icono]="icono()" [tamano]="48" />
+  <app-miniatura slot="start" [icono]="icono()" [tamano]="48"/>
 
   <ion-label>
     <h3>{{ familia().nombre }}</h3>
@@ -12,6 +12,11 @@
   </ion-label>
 
 
-    <ion-icon slot="end" color="danger" size="small"  name="trash-outline" (click)="borrarFamilia(familia().id)"></ion-icon>
+  <ion-button slot="end" fill="clear" (click)="editar.emit(familia()); $event.stopPropagation()">
+    <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+  </ion-button>
+  <ion-button slot="end" fill="clear" color="danger" (click)="borrar.emit(familia()); $event.stopPropagation()">
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+  </ion-button>
 
 </ion-item>
