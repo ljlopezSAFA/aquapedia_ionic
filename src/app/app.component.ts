@@ -7,7 +7,7 @@ import {
   // Generales
   add, checkmark, notificationsOutline, searchOutline, heart, heartOutline, optionsOutline, refreshOutline,
   closeCircle, checkmarkCircle, checkmarkCircleOutline, warning, warningOutline, alertCircleOutline,
-  informationCircleOutline, addCircleOutline, removeCircleOutline, cubeOutline, sparkles,trashOutline,
+  informationCircleOutline, addCircleOutline, removeCircleOutline, cubeOutline, sparkles, trashOutline,
   // Login
   mailOutline, lockClosedOutline,
   // Especies
@@ -19,7 +19,7 @@ import {
   // Perfil
   moonOutline, imagesOutline,
   // Familias
-  gitBranchOutline,
+  gitBranchOutline, createOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -29,7 +29,6 @@ import {
 })
 export class AppComponent {
   constructor() {
-    // Todos los iconos que usa la app, registrados una sola vez
     addIcons({
       book, bookOutline, water, waterOutline, construct, constructOutline, pulse, pulseOutline, person, personOutline,
       add, checkmark, notificationsOutline, searchOutline, heart, heartOutline, optionsOutline, refreshOutline,
@@ -41,7 +40,7 @@ export class AppComponent {
       calendarOutline, filterOutline, flameOutline, bulbOutline, cloudOutline, layersOutline, beakerOutline,
       ellipseOutline, brushOutline, thumbsUpOutline, thumbsDownOutline,
       moonOutline, imagesOutline,
-      gitBranchOutline,
+      gitBranchOutline,createOutline,
     });
   }
 }

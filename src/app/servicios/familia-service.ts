@@ -51,7 +51,7 @@ export class FamiliaService {
 
 
   actualizar(id: number, datos: FamiliaRequest): Observable<FamiliaDato> {
-    return this.http.put<FamiliaDato>(`/${id}`, datos);
+    return this.http.put<FamiliaDato>(`/api/familias/${id}`, datos);
   }
 
 
