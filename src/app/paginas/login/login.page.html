@@ -16,19 +16,21 @@
     <p class="subtitulo">Inicia sesión para cuidar de tus acuarios</p>
 
     <ion-input class="campo" mode="md" fill="outline" label="Correo electrónico" labelPlacement="floating"
-               type="email" autocomplete="email">
+               type="email" autocomplete="email" [(ngModel)]="loginForm.email">
       <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
     </ion-input>
 
     <ion-input class="campo" mode="md" fill="outline" label="Contraseña" labelPlacement="floating"
-               type="password" autocomplete="current-password">
+               type="password" autocomplete="current-password" [(ngModel)]="loginForm.password">
       <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
       <ion-input-password-toggle slot="end"></ion-input-password-toggle>
     </ion-input>
 
     <a class="olvido">¿Olvidaste la contraseña?</a>
 
-    <ion-button expand="block" routerLink="/app/especies" routerDirection="root">Entrar</ion-button>
+    <ion-button expand="block" (click)="login()">Entrar</ion-button>
+
+<!--    <ion-button expand="block" (click)="login()">Entrar</ion-button>-->
 
     <div class="separador"><span>o</span></div>
 
